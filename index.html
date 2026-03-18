@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Founder — C-Max BioSense & Codeo Soft Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,700&family=Lato:wght@300;400;700;900&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --navy:      #0b1a2f;
+  --navy2:     #112540;
+  --steel:     #1e3a5f;
+  --silver:    #c8cdd6;
+  --white:     #ffffff;
+  --offwhite:  #f4f5f7;
+  --accent:    #b08d57;
+  --accent2:   #d4aa6e;
+  --text:      #1a2332;
+  --muted:     #6b7a90;
+  --light:     #e8eaee;
+  --border:    #dde1e8;
+  /* Codeo brand */
+  --codeo-bg:    #0d0f14;
+  --codeo-card:  #141820;
+  --codeo-border:#1e2535;
+  --codeo-green: #00e5a0;
+  --codeo-blue:  #3d8ef8;
+  --codeo-dim:   rgba(255,255,255,0.45);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Lato',sans-serif;background:var(--white);color:var(--text);overflow-x:hidden;}
+
+/* ── TOPBAR ── */
+.topbar{
+  background:var(--navy);padding:0.55rem 5rem;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.topbar-left{font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.38);}
+.topbar-right{font-size:11px;letter-spacing:0.12em;color:var(--accent);}
+
+/* ── NAV ── */
+nav{
+  position:sticky;top:0;z-index:200;
+  background:var(--white);border-bottom:2px solid var(--navy);
+  padding:0 5rem;display:flex;align-items:stretch;justify-content:space-between;height:64px;
+}
+.nav-brand{display:flex;align-items:center;gap:14px;text-decoration:none;}
+.nav-brand-mark{
+  width:36px;height:36px;background:var(--navy);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--accent);
+}
+.nav-brand-text{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--navy);letter-spacing:0.3px;}
+.nav-links{display:flex;align-items:stretch;gap:0;list-style:none;}
+.nav-links a{
+  display:flex;align-items:center;padding:0 1.3rem;
+  font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--muted);text-decoration:none;border-bottom:3px solid transparent;
+  transition:color 0.2s,border-color 0.2s;
+}
+.nav-links a:hover{color:var(--navy);border-bottom-color:var(--accent);}
+.nav-cta{
+  display:flex;align-items:center;background:var(--navy);
+  color:var(--accent)!important;padding:0 1.8rem!important;
+  font-weight:700!important;border-bottom:3px solid transparent!important;
+  transition:background 0.2s!important;
+}
+.nav-cta:hover{background:var(--steel)!important;color:var(--accent2)!important;}
+
+/* ── HERO ── */
+.hero{
+  display:grid;grid-template-columns:1fr 420px;
+  min-height:88vh;background:var(--offwhite);position:relative;overflow:hidden;
+}
+.hero-left{
+  padding:6rem 4rem 4rem 5rem;display:flex;flex-direction:column;justify-content:center;position:relative;
+}
+.hero-left::after{
+  content:'';position:absolute;right:0;top:0;bottom:0;
+  width:1px;background:var(--border);
+}
+.hero-kicker{
+  display:flex;align-items:center;gap:12px;font-size:11px;font-weight:700;
+  letter-spacing:0.25em;text-transform:uppercase;color:var(--accent);margin-bottom:1.8rem;
+  animation:fadeUp 0.7s ease both;
+}
+.hero-kicker-line{width:32px;height:2px;background:var(--accent);}
+.hero-name{
+  font-family:'Playfair Display',serif;font-size:clamp(44px,5.5vw,80px);
+  font-weight:700;line-height:1.05;color:var(--navy);margin-bottom:0.6rem;
+  animation:fadeUp 0.7s 0.12s ease both;
+}
+.hero-name em{color:var(--accent);font-style:italic;}
+.hero-title{
+  font-size:15px;font-weight:300;letter-spacing:0.06em;color:var(--muted);margin-bottom:2.4rem;
+  border-left:3px solid var(--accent);padding-left:1rem;
+  animation:fadeUp 0.7s 0.22s ease both;
+}
+.hero-bio{
+  font-size:15.5px;line-height:1.85;color:#3d4f66;max-width:520px;margin-bottom:2.4rem;
+  animation:fadeUp 0.7s 0.32s ease both;
+}
+
+/* Dual venture badges */
+.venture-badges{
+  display:flex;gap:10px;flex-wrap:wrap;margin-bottom:2.2rem;
+  animation:fadeUp 0.7s 0.38s ease both;
+}
+.badge{
+  display:flex;align-items:center;gap:8px;
+  padding:8px 16px;border:1.5px solid;font-size:11px;font-weight:700;
+  letter-spacing:0.1em;text-transform:uppercase;
+}
+.badge-bio{border-color:var(--accent);color:var(--accent);background:rgba(176,141,87,0.06);}
+.badge-tech{border-color:var(--codeo-green);color:var(--codeo-green);background:rgba(0,229,160,0.06);}
+.badge-dot{width:7px;height:7px;border-radius:50%;}
+.badge-bio .badge-dot{background:var(--accent);}
+.badge-tech .badge-dot{background:var(--codeo-green);}
+
+.hero-actions{display:flex;gap:1rem;animation:fadeUp 0.7s 0.42s ease both;}
+.btn-solid{
+  background:var(--navy);color:var(--white);font-family:'Lato',sans-serif;
+  font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;
+  padding:13px 30px;border:2px solid var(--navy);text-decoration:none;display:inline-block;
+  transition:background 0.2s,transform 0.15s;
+}
+.btn-solid:hover{background:var(--steel);transform:translateY(-2px);}
+.btn-ghost{
+  background:transparent;color:var(--navy);font-family:'Lato',sans-serif;
+  font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;
+  padding:13px 30px;border:2px solid var(--navy);text-decoration:none;display:inline-block;
+  transition:background 0.2s,color 0.2s,transform 0.15s;
+}
+.btn-ghost:hover{background:var(--navy);color:var(--white);transform:translateY(-2px);}
+
+/* hero right */
+.hero-right{
+  background:var(--navy);display:flex;flex-direction:column;
+  padding:5rem 3rem;animation:fadeIn 0.9s 0.2s ease both;
+}
+.hero-right-head{
+  font-size:10px;font-weight:700;letter-spacing:0.25em;text-transform:uppercase;
+  color:rgba(255,255,255,0.3);margin-bottom:2rem;padding-bottom:1rem;
+  border-bottom:1px solid rgba(255,255,255,0.1);
+}
+.profile-block{text-align:center;margin-bottom:2.5rem;}
+.profile-avatar{
+  width:90px;height:90px;border-radius:50%;background:var(--steel);
+  border:3px solid var(--accent);display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;font-size:30px;font-weight:700;color:var(--accent);
+  margin:0 auto 1rem;
+}
+.profile-name{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--white);margin-bottom:4px;}
+.profile-role{font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);}
+
+/* dual venture pills on hero right */
+.venture-pills{display:flex;flex-direction:column;gap:6px;margin-bottom:2rem;}
+.vpill{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 14px;
+  border:1px solid;
+  font-size:11px;font-weight:700;letter-spacing:0.06em;
+}
+.vpill-bio{border-color:rgba(176,141,87,0.4);color:var(--accent);background:rgba(176,141,87,0.06);}
+.vpill-tech{border-color:rgba(0,229,160,0.25);color:var(--codeo-green);background:rgba(0,229,160,0.04);}
+.vpill-icon{font-size:16px;}
+.vpill-info{display:flex;flex-direction:column;gap:2px;}
+.vpill-co{font-size:12px;font-weight:700;}
+.vpill-role{font-size:10px;opacity:0.65;font-weight:400;letter-spacing:0.08em;}
+
+.stat-list{display:flex;flex-direction:column;gap:1px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.08);margin-bottom:2rem;}
+.stat-row{
+  background:rgba(255,255,255,0.02);padding:1.1rem 1.4rem;
+  display:flex;justify-content:space-between;align-items:center;transition:background 0.2s;
+}
+.stat-row:hover{background:rgba(255,255,255,0.06);}
+.stat-label{font-size:11px;color:rgba(255,255,255,0.4);letter-spacing:0.08em;}
+.stat-val{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--accent);}
+
+.tag-cloud{display:flex;flex-wrap:wrap;gap:6px;}
+.tag{
+  font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;
+  padding:5px 12px;border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.5);transition:all 0.2s;
+}
+.tag:hover{border-color:var(--accent);color:var(--accent);}
+.tag.tech{border-color:rgba(0,229,160,0.2);color:rgba(0,229,160,0.5);}
+.tag.tech:hover{border-color:var(--codeo-green);color:var(--codeo-green);}
+
+/* ── STATS BAND ── */
+.divider-band{
+  background:var(--navy);padding:1.8rem 5rem;
+  display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;
+}
+.band-stat{display:flex;align-items:center;gap:1.2rem;}
+.band-num{font-family:'Playfair Display',serif;font-size:38px;font-weight:700;color:var(--accent);line-height:1;}
+.band-label{font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.5);line-height:1.4;}
+.band-sep{width:1px;height:50px;background:rgba(255,255,255,0.12);}
+
+/* ── SECTIONS ── */
+section.content{padding:6rem 5rem;}
+.sec-header{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  margin-bottom:3.5rem;padding-bottom:1.5rem;border-bottom:2px solid var(--navy);
+}
+.sec-label{font-size:10px;font-weight:700;letter-spacing:0.28em;text-transform:uppercase;color:var(--accent);margin-bottom:0.6rem;}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(28px,3.5vw,44px);font-weight:700;color:var(--navy);line-height:1.15;}
+.sec-title em{color:var(--accent);font-style:italic;}
+.sec-count{font-family:'Playfair Display',serif;font-size:64px;font-weight:700;color:var(--light);line-height:1;user-select:none;}
+
+/* ── EXPERTISE GRID ── */
+.exp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--border);}
+.exp-card{padding:2rem 1.8rem;border-right:1px solid var(--border);position:relative;overflow:hidden;transition:background 0.25s;}
+.exp-card:last-child{border-right:none;}
+.exp-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent);
+  transform:scaleX(0);transform-origin:left;transition:transform 0.3s ease;
+}
+.exp-card:hover{background:var(--offwhite);}
+.exp-card:hover::before{transform:scaleX(1);}
+.exp-num{font-family:'Playfair Display',serif;font-size:11px;font-weight:700;letter-spacing:0.2em;color:var(--silver);margin-bottom:1.2rem;}
+.exp-icon{font-size:26px;margin-bottom:1rem;}
+.exp-card-title{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--navy);margin-bottom:0.7rem;line-height:1.3;}
+.exp-card-desc{font-size:13px;color:var(--muted);line-height:1.7;}
+.exp-card-tag{
+  display:inline-block;margin-top:1.2rem;font-size:10px;font-weight:700;
+  letter-spacing:0.15em;text-transform:uppercase;color:var(--accent);
+  border-bottom:1.5px solid var(--accent);padding-bottom:2px;
+}
+
+/* ── COMPANY ── */
+.company-section{background:var(--offwhite);}
+.company-layout{display:grid;grid-template-columns:1fr 380px;gap:4rem;align-items:start;}
+.company-left .wordmark{font-family:'Playfair Display',serif;font-size:48px;font-weight:700;color:var(--navy);line-height:1;margin-bottom:6px;}
+.company-left .wordmark span{color:var(--accent);}
+.company-left .sub{font-size:12px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);margin-bottom:2rem;}
+.company-left p{font-size:15px;color:#3d4f66;line-height:1.85;margin-bottom:1rem;}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:1.5rem;}
+.pill{
+  font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;
+  padding:6px 14px;border:1.5px solid var(--border);color:var(--muted);transition:all 0.2s;
+}
+.pill:hover{border-color:var(--navy);color:var(--navy);}
+.kpi-box{border:1px solid var(--border);background:var(--white);}
+.kpi-head{background:var(--navy);padding:1rem 1.5rem;font-size:10px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:rgba(255,255,255,0.4);}
+.kpi-item{
+  padding:1.2rem 1.5rem;display:flex;justify-content:space-between;align-items:center;
+  border-bottom:1px solid var(--border);transition:background 0.15s;
+}
+.kpi-item:last-child{border-bottom:none;}
+.kpi-item:hover{background:var(--offwhite);}
+.kpi-label{font-size:12px;color:var(--muted);letter-spacing:0.05em;}
+.kpi-val{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--navy);}
+
+/* ── CODEO SECTION ── */
+.codeo-section{
+  background:var(--codeo-bg);
+  padding:6rem 5rem;
+  position:relative;overflow:hidden;
+}
+
+/* grid bg */
+.codeo-section::before{
+  content:'';
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(0,229,160,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,229,160,0.04) 1px, transparent 1px);
+  background-size:50px 50px;
+  pointer-events:none;
+}
+
+/* glow orbs */
+.codeo-section::after{
+  content:'';
+  position:absolute;
+  width:600px;height:600px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(61,142,248,0.08) 0%, transparent 70%);
+  top:-200px;right:-100px;
+  pointer-events:none;
+}
+
+.codeo-inner{position:relative;z-index:1;}
+
+.codeo-sec-header{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  margin-bottom:3.5rem;padding-bottom:1.5rem;
+  border-bottom:1px solid var(--codeo-border);
+}
+.codeo-sec-label{
+  font-size:10px;font-weight:700;letter-spacing:0.28em;text-transform:uppercase;
+  color:var(--codeo-green);margin-bottom:0.6rem;
+}
+.codeo-sec-title{
+  font-family:'Playfair Display',serif;font-size:clamp(28px,3.5vw,44px);
+  font-weight:700;color:#ffffff;line-height:1.15;
+}
+.codeo-sec-title em{color:var(--codeo-green);font-style:italic;}
+.codeo-sec-count{
+  font-family:'Source Code Pro',monospace;
+  font-size:48px;font-weight:600;color:rgba(0,229,160,0.08);line-height:1;
+}
+
+.codeo-layout{display:grid;grid-template-columns:1fr 360px;gap:4rem;align-items:start;}
+
+.codeo-wordmark{
+  font-family:'Source Code Pro',monospace;
+  font-size:42px;font-weight:600;color:#fff;line-height:1;margin-bottom:6px;
+}
+.codeo-wordmark span{color:var(--codeo-green);}
+.codeo-sub{
+  font-size:12px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;
+  color:rgba(255,255,255,0.3);margin-bottom:2rem;
+}
+.codeo-p{font-size:15px;color:rgba(255,255,255,0.6);line-height:1.85;margin-bottom:1rem;}
+
+.codeo-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:1.5rem;}
+.codeo-pill{
+  font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;
+  padding:6px 14px;border:1px solid var(--codeo-border);color:rgba(255,255,255,0.35);transition:all 0.2s;
+}
+.codeo-pill:hover{border-color:var(--codeo-green);color:var(--codeo-green);}
+
+/* Codeo KPI box */
+.codeo-kpi-box{border:1px solid var(--codeo-border);background:var(--codeo-card);}
+.codeo-kpi-head{
+  background:rgba(0,229,160,0.08);
+  padding:1rem 1.5rem;font-size:10px;font-weight:700;
+  letter-spacing:0.22em;text-transform:uppercase;color:var(--codeo-green);
+  border-bottom:1px solid var(--codeo-border);
+}
+.codeo-kpi-item{
+  padding:1.2rem 1.5rem;display:flex;justify-content:space-between;align-items:center;
+  border-bottom:1px solid var(--codeo-border);transition:background 0.15s;
+}
+.codeo-kpi-item:last-child{border-bottom:none;}
+.codeo-kpi-item:hover{background:rgba(255,255,255,0.03);}
+.codeo-kpi-label{font-size:12px;color:rgba(255,255,255,0.35);letter-spacing:0.05em;}
+.codeo-kpi-val{font-family:'Source Code Pro',monospace;font-size:18px;font-weight:600;color:var(--codeo-green);}
+
+/* Codeo services grid */
+.codeo-services{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:var(--codeo-border);
+  margin-top:3rem;border:1px solid var(--codeo-border);
+}
+.codeo-svc{
+  background:var(--codeo-card);padding:1.8rem 1.6rem;
+  position:relative;overflow:hidden;transition:background 0.25s;
+}
+.codeo-svc::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--codeo-green),var(--codeo-blue));
+  transform:scaleX(0);transform-origin:left;transition:transform 0.3s ease;
+}
+.codeo-svc:hover{background:rgba(255,255,255,0.03);}
+.codeo-svc:hover::before{transform:scaleX(1);}
+.codeo-svc-icon{font-size:24px;margin-bottom:0.8rem;}
+.codeo-svc-title{
+  font-family:'Source Code Pro',monospace;font-size:14px;font-weight:600;
+  color:#fff;margin-bottom:0.5rem;
+}
+.codeo-svc-desc{font-size:12.5px;color:rgba(255,255,255,0.4);line-height:1.65;}
+.codeo-svc-tag{
+  display:inline-block;margin-top:1rem;font-size:10px;font-weight:700;
+  letter-spacing:0.12em;text-transform:uppercase;color:var(--codeo-green);
+  border-bottom:1px solid rgba(0,229,160,0.3);padding-bottom:2px;
+}
+
+/* ── TIMELINE ── */
+.timeline-wrap{display:grid;grid-template-columns:200px 1fr;gap:0;}
+.tl-years{border-right:2px solid var(--navy);padding-right:2rem;}
+.tl-year-item{
+  font-family:'Playfair Display',serif;font-size:13px;font-weight:700;color:var(--muted);
+  padding:2.4rem 0;cursor:pointer;text-align:right;
+  opacity:0;transform:translateX(-15px);
+  transition:opacity 0.5s ease,transform 0.5s ease,color 0.2s;
+}
+.tl-year-item.visible{opacity:1;transform:translateX(0);}
+.tl-year-item.active{color:var(--navy);}
+.tl-year-item.active::after{
+  content:'';display:block;width:12px;height:12px;border-radius:50%;
+  background:var(--accent);position:relative;left:calc(100% + 1.5rem + 1px);
+  top:-1.1rem;margin-top:-12px;border:2px solid var(--white);outline:1.5px solid var(--accent);
+}
+.tl-entries{padding-left:3rem;}
+.tl-entry{
+  padding:2rem 0;border-bottom:1px solid var(--border);
+  opacity:0;transform:translateY(20px);transition:opacity 0.5s ease,transform 0.5s ease;
+}
+.tl-entry:last-child{border-bottom:none;}
+.tl-entry.visible{opacity:1;transform:translateY(0);}
+.tl-phase{font-size:10px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;}
+.tl-phase.tech{color:var(--codeo-green);}
+.tl-heading{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--navy);margin-bottom:8px;}
+.tl-body{font-size:14px;color:var(--muted);line-height:1.75;max-width:560px;}
+.tl-entry-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  margin-top:0.8rem;font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;
+  padding:4px 12px;border:1px solid;
+}
+.tl-entry-badge.bio{border-color:rgba(176,141,87,0.3);color:var(--accent);}
+.tl-entry-badge.tech{border-color:rgba(0,229,160,0.25);color:var(--codeo-green);}
+
+/* ── CONTACT ── */
+.contact-section{background:var(--navy);}
+.contact-section .sec-label{color:rgba(255,255,255,0.3);}
+.contact-section .sec-title{color:var(--white);}
+.contact-section .sec-title em{color:var(--accent2);}
+.contact-section .sec-count{color:rgba(255,255,255,0.05);}
+.contact-section .sec-header{border-bottom-color:rgba(255,255,255,0.12);}
+.contact-grid{
+  display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;
+  background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.08);margin-bottom:3rem;
+}
+.contact-cell{background:rgba(255,255,255,0.02);padding:2rem;transition:background 0.2s;}
+.contact-cell:hover{background:rgba(255,255,255,0.06);}
+.contact-cell-label{font-size:10px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;}
+.contact-cell-val{font-size:14px;color:rgba(255,255,255,0.7);}
+.contact-cell-label.tech{color:var(--codeo-green);}
+.contact-cta{display:flex;gap:1rem;}
+.btn-solid-accent{
+  background:var(--accent);color:var(--navy);font-family:'Lato',sans-serif;
+  font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;
+  padding:14px 32px;border:2px solid var(--accent);text-decoration:none;display:inline-block;
+  transition:background 0.2s,transform 0.15s;
+}
+.btn-solid-accent:hover{background:var(--accent2);transform:translateY(-2px);}
+.btn-ghost-white{
+  background:transparent;color:rgba(255,255,255,0.7);font-family:'Lato',sans-serif;
+  font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;
+  padding:14px 32px;border:2px solid rgba(255,255,255,0.2);text-decoration:none;display:inline-block;
+  transition:all 0.2s;
+}
+.btn-ghost-white:hover{border-color:rgba(255,255,255,0.6);color:#fff;transform:translateY(-2px);}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--codeo-bg);border-top:2px solid var(--navy);
+  padding:1.5rem 5rem;display:flex;align-items:center;justify-content:space-between;
+}
+.footer-brand{display:flex;align-items:center;gap:20px;}
+.footer-bio{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--white);}
+.footer-sep{font-size:14px;color:rgba(255,255,255,0.15);}
+.footer-tech{font-family:'Source Code Pro',monospace;font-size:13px;font-weight:600;color:var(--codeo-green);}
+.footer-right{font-size:11px;color:rgba(255,255,255,0.25);letter-spacing:0.06em;}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity 0.65s ease,transform 0.65s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .topbar,.nav-links{display:none;}
+  nav{padding:0 1.5rem;}
+  .hero{grid-template-columns:1fr;}
+  .hero-left{padding:6rem 1.5rem 3rem;}
+  .hero-right{display:none;}
+  section.content{padding:4rem 1.5rem;}
+  .codeo-section{padding:4rem 1.5rem;}
+  .exp-grid{grid-template-columns:1fr 1fr;}
+  .exp-card{border-right:none;border-bottom:1px solid var(--border);}
+  .company-layout,.codeo-layout{grid-template-columns:1fr;}
+  .codeo-services{grid-template-columns:1fr 1fr;}
+  .timeline-wrap{grid-template-columns:1fr;}
+  .tl-years{display:none;}
+  .tl-entries{padding-left:0;}
+  .contact-grid{grid-template-columns:1fr 1fr;}
+  footer{padding:1.5rem;flex-direction:column;gap:0.5rem;text-align:center;}
+  .divider-band{padding:1.5rem;}
+  .band-sep{display:none;}
+}
+@media(max-width:600px){
+  .exp-grid,.codeo-services,.contact-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <span class="topbar-left">C-Max BioSense &amp; Codeo Soft Solutions &nbsp;·&nbsp; Established by a 30+ Year Industry Leader</span>
+  <span class="topbar-right">Animal Healthcare &nbsp;·&nbsp; Industrial Exports &nbsp;·&nbsp; IT & Software &nbsp;·&nbsp; 3PL Manufacturing</span>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">
+    <div class="nav-brand-mark">GV</div>
+    <span class="nav-brand-text">GV Rao's Portfolio</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">Profile</a></li>
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#company">C-Max</a></li>
+    <li><a href="#codeo">Codeo</a></li>
+    <li><a href="#journey">Journey</a></li>
+    <li><a href="#contact" class="nav-cta">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="about">
+  <div class="hero-left">
+        <div class="hero-kicker"><div class="hero-kicker-line"></div>GV Rao</div>
+    <div class="hero-kicker"><div class="hero-kicker-line"></div>Founder &amp; Chief Executive Officer · Dual Venture Leader</div>
+    <h1 class="hero-name">Industrial<br><em>Visionary.</em><br>Tech<br>Pioneer.</h1>
+    <p class="hero-title">C-Max BioSense &nbsp;|&nbsp; Animal Healthcare &nbsp;·&nbsp; Codeo Soft Solutions &nbsp;|&nbsp; IT &amp; Software</p>
+    <p class="hero-bio">A distinguished entrepreneur with over 30 years of experience across India's most demanding industrial and technology sectors. From leading granite and marble exports to building the country's No.1 animal healthcare supplement brand — and now pioneering cutting-edge IT solutions — this is a career defined by scale, precision, and bold multi-domain leadership.</p>
+
+    <div class="venture-badges">
+      <div class="badge badge-bio"><span class="badge-dot"></span>C-Max BioSense · Animal Healthcare</div>
+      <div class="badge badge-tech"><span class="badge-dot"></span>Codeo Soft Solutions · IT & Software</div>
+    </div>
+
+    <div class="hero-actions">
+      <a href="#company" class="btn-solid">C-Max BioSense</a>
+      <a href="#codeo" class="btn-ghost">Codeo Soft Solutions</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-right-head">Executive Profile</div>
+
+    <div class="profile-block">
+      <div class="profile-avatar">GV</div>
+      <div class="profile-name">GV RAO</div>
+      <div class="profile-name">Founder &amp; CEO</div>
+      <div class="profile-role" style="font-size:10px;">Dual Venture — Healthcare &amp; Technology</div>
+    </div>
+
+    <div class="venture-pills">
+      <div class="vpill vpill-bio">
+        <span class="vpill-icon">🐾</span>
+        <div class="vpill-info">
+          <span class="vpill-co">C-Max BioSense</span>
+          <span class="vpill-role">Founder & CEO · Animal Healthcare</span>
+        </div>
+      </div>
+      <div class="vpill vpill-tech">
+        <span class="vpill-icon">💻</span>
+        <div class="vpill-info">
+          <span class="vpill-co">Codeo Soft Solutions</span>
+          <span class="vpill-role">Founder & CEO · IT & Software</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stat-list">
+      <div class="stat-row">
+        <span class="stat-label">Industry Experience</span>
+        <span class="stat-val">30+</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Market Position</span>
+        <span class="stat-val">#1</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Ventures Founded</span>
+        <span class="stat-val">2</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Mfg. Model</span>
+        <span class="stat-val">3PL</span>
+      </div>
+    </div>
+
+    <div class="hero-right-head" style="margin-top:0.5rem;">Sector Tags</div>
+    <div class="tag-cloud">
+      <span class="tag">Healthcare</span>
+      <span class="tag">Exports</span>
+      <span class="tag">Granite</span>
+      <span class="tag">Marble</span>
+      <span class="tag">3PL Mfg</span>
+      <span class="tag tech">Software</span>
+      <span class="tag tech">IT</span>
+      <span class="tag tech">Tech</span>
+    </div>
+  </div>
+</div>
+
+<!-- STATS BAND -->
+<div class="divider-band">
+  <div class="band-stat">
+    <div class="band-num">30+</div>
+    <div class="band-label">Years of<br>Industrial Experience</div>
+  </div>
+  <div class="band-sep"></div>
+  <div class="band-stat">
+    <div class="band-num">#1</div>
+    <div class="band-label">Animal Health Care<br>Supplement Brand</div>
+  </div>
+  <div class="band-sep"></div>
+  <div class="band-stat">
+    <div class="band-num">#1</div>
+    <div class="band-label">3rd Party Manufacturer<br>Animal Healthcare</div>
+  </div>
+  <div class="band-sep"></div>
+  <div class="band-stat">
+    <div class="band-num">2</div>
+    <div class="band-label">Industry Ventures<br>Founded &amp; Led</div>
+  </div>
+</div>
+
+<!-- EXPERTISE -->
+<section class="content" id="expertise">
+  <div class="sec-header">
+    <div>
+      <div class="sec-label">Core Competencies</div>
+      <h2 class="sec-title">Areas of <em>Expertise</em></h2>
+    </div>
+    <div class="sec-count">05</div>
+  </div>
+
+  <div class="exp-grid reveal" style="grid-template-columns:repeat(5,1fr);">
+    <div class="exp-card">
+      <div class="exp-num">01 / 05</div>
+      <div class="exp-icon">💎</div>
+      <div class="exp-card-title">Granite &amp; Marble Processing</div>
+      <div class="exp-card-desc">Three decades of mastery in stone processing — from raw quarry material through precision cutting, finishing, and high-volume international export logistics.</div>
+      <div class="exp-card-tag">30+ Years Active</div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-num">02 / 05</div>
+      <div class="exp-icon">🌐</div>
+      <div class="exp-card-title">International Exports</div>
+      <div class="exp-card-desc">Deep expertise in global supply chains, export documentation, trade compliance, and building long-term international buyer relationships across key markets.</div>
+      <div class="exp-card-tag">Global Operations</div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-num">03 / 05</div>
+      <div class="exp-icon">🐾</div>
+      <div class="exp-card-title">Animal Health Supplements</div>
+      <div class="exp-card-desc">Currently leading India's No.1 animal health care supplement brand — driving product innovation, distribution excellence, and category leadership.</div>
+      <div class="exp-card-tag">No.1 Market Leader</div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-num">04 / 05</div>
+      <div class="exp-icon">🏗️</div>
+      <div class="exp-card-title">3rd Party Manufacturing</div>
+      <div class="exp-card-desc">Operating the No.1 third-party manufacturing facility in the animal healthcare segment — providing full-service production solutions for leading brands.</div>
+      <div class="exp-card-tag">Contract Manufacturing</div>
+    </div>
+    <div class="exp-card" style="border-right:none;">
+      <div class="exp-num">05 / 05</div>
+      <div class="exp-icon">💻</div>
+      <div class="exp-card-title">IT &amp; Software Solutions</div>
+      <div class="exp-card-desc">Founder of Codeo Soft Solutions — bridging industrial expertise with digital innovation to deliver software products and IT services that transform businesses.</div>
+      <div class="exp-card-tag" style="color:var(--codeo-green);border-color:var(--codeo-green);">Technology Venture</div>
+    </div>
+  </div>
+</section>
+
+<!-- C-MAX COMPANY -->
+<section class="content company-section" id="company">
+  <div class="sec-header">
+    <div>
+      <div class="sec-label">Healthcare Venture</div>
+      <h2 class="sec-title">C-Max <em>BioSense</em></h2>
+    </div>
+    <div class="sec-count">Co.</div>
+  </div>
+
+  <div class="company-layout">
+    <div class="company-left reveal">
+      <div class="wordmark">C-Max<span>.</span></div>
+      <div class="sub">BioSense · Animal Healthcare Innovation</div>
+      <p>C-Max BioSense was founded on a conviction that animal health deserves the same rigour, science, and commitment as human healthcare. Under the direct leadership of its Founder and CEO, the company has rapidly established itself as a dominant force in the Indian animal healthcare market.</p>
+      <p>With a vertically integrated model spanning product development, premium supplementation, and third-party manufacturing, C-Max BioSense delivers end-to-end solutions for the modern animal healthcare industry.</p>
+      <p>The company's competitive edge lies in its founder's rare combination of deep industrial operations experience, export market knowledge, and an unrelenting drive to set the highest standards in everything it touches.</p>
+      <div class="pills">
+        <span class="pill">Animal Nutrition</span>
+        <span class="pill">Health Supplements</span>
+        <span class="pill">3PL Manufacturing</span>
+        <span class="pill">R &amp; D</span>
+        <span class="pill">Quality Assurance</span>
+        <span class="pill">Distribution</span>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="kpi-box">
+        <div class="kpi-head">C-Max BioSense — At a Glance</div>
+        <div class="kpi-item"><span class="kpi-label">Founder Role</span><span class="kpi-val" style="font-size:16px;letter-spacing:0.02em;">CEO &amp; Founder</span></div>
+        <div class="kpi-item"><span class="kpi-label">Market Position</span><span class="kpi-val">#1</span></div>
+        <div class="kpi-item"><span class="kpi-label">Years Led</span><span class="kpi-val">30+</span></div>
+        <div class="kpi-item"><span class="kpi-label">Manufacturing</span><span class="kpi-val">3PL</span></div>
+        <div class="kpi-item"><span class="kpi-label">Primary Sector</span><span class="kpi-val" style="font-size:15px;">Animal Health</span></div>
+        <div class="kpi-item"><span class="kpi-label">Secondary Sector</span><span class="kpi-val" style="font-size:14px;">Stone Exports</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CODEO SOFT SOLUTIONS -->
+<section class="codeo-section" id="codeo">
+  <div class="codeo-inner">
+
+    <div class="codeo-sec-header">
+      <div>
+        <div class="codeo-sec-label">Technology Venture</div>
+        <h2 class="codeo-sec-title">Codeo <em>Soft Solutions</em></h2>
+      </div>
+      <div class="codeo-sec-count">&lt;/&gt;</div>
+    </div>
+
+    <div class="codeo-layout">
+      <div class="reveal">
+        <div class="codeo-wordmark">Codeo<span>.</span></div>
+        <div class="codeo-sub">Soft Solutions · IT &amp; Software Innovation</div>
+        <p class="codeo-p">Codeo Soft Solutions represents the founder's bold expansion into the digital economy — a natural evolution of three decades of industrial leadership applied to the world of technology, software, and digital transformation.</p>
+        <p class="codeo-p">Founded with a clear vision to bridge the gap between India's industrial sectors and modern digital infrastructure, Codeo Soft Solutions delivers tailored IT products, enterprise software, and technology consulting services that empower businesses to operate smarter, faster, and at scale.</p>
+        <p class="codeo-p">With the same philosophy that built a No.1 animal healthcare brand — deep domain understanding, operational precision, and fearless execution — Codeo Soft Solutions is positioned to become a leading IT powerhouse in its own right.</p>
+        <div class="codeo-pills">
+          <span class="codeo-pill">Custom Software</span>
+          <span class="codeo-pill">Web Development</span>
+          <span class="codeo-pill">Mobile Apps</span>
+          <span class="codeo-pill">IT Consulting</span>
+          <span class="codeo-pill">Enterprise Solutions</span>
+          <span class="codeo-pill">Digital Transformation</span>
+          <span class="codeo-pill">UI / UX</span>
+          <span class="codeo-pill">Cloud Services</span>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="codeo-kpi-box">
+          <div class="codeo-kpi-head">Codeo — At a Glance</div>
+          <div class="codeo-kpi-item"><span class="codeo-kpi-label">Founder Role</span><span class="codeo-kpi-val">CEO &amp; Founder</span></div>
+          <div class="codeo-kpi-item"><span class="codeo-kpi-label">Industry</span><span class="codeo-kpi-val">IT &amp; Software</span></div>
+          <div class="codeo-kpi-item"><span class="codeo-kpi-label">Focus</span><span class="codeo-kpi-val">Enterprise</span></div>
+          <div class="codeo-kpi-item"><span class="codeo-kpi-label">Model</span><span class="codeo-kpi-val">Product + Services</span></div>
+          <div class="codeo-kpi-item"><span class="codeo-kpi-label">Domain</span><span class="codeo-kpi-val">Digital + Industrial</span></div>
+          <div class="codeo-kpi-item"><span class="codeo-kpi-label">Stack</span><span class="codeo-kpi-val">Full Stack</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Codeo Services -->
+    <div class="codeo-services reveal">
+      <div class="codeo-svc">
+        <div class="codeo-svc-icon">🖥️</div>
+        <div class="codeo-svc-title">Custom Software Development</div>
+        <div class="codeo-svc-desc">End-to-end bespoke software solutions built for enterprise needs — from requirement gathering to deployment and ongoing support.</div>
+        <div class="codeo-svc-tag">Bespoke Build</div>
+      </div>
+      <div class="codeo-svc">
+        <div class="codeo-svc-icon">📱</div>
+        <div class="codeo-svc-title">Web &amp; Mobile Applications</div>
+        <div class="codeo-svc-desc">Modern, responsive web platforms and cross-platform mobile applications designed for performance, usability, and scale.</div>
+        <div class="codeo-svc-tag">Cross-Platform</div>
+      </div>
+      <div class="codeo-svc">
+        <div class="codeo-svc-icon">🏢</div>
+        <div class="codeo-svc-title">Enterprise IT Solutions</div>
+        <div class="codeo-svc-desc">Comprehensive enterprise software including ERP, CRM, and workflow automation systems tailored to industrial and commercial operations.</div>
+        <div class="codeo-svc-tag">Enterprise Grade</div>
+      </div>
+      <div class="codeo-svc">
+        <div class="codeo-svc-icon">☁️</div>
+        <div class="codeo-svc-title">Cloud &amp; Infrastructure</div>
+        <div class="codeo-svc-desc">Cloud migration, architecture design, and managed infrastructure services to modernise legacy systems and enable digital operations.</div>
+        <div class="codeo-svc-tag">Cloud-Native</div>
+      </div>
+      <div class="codeo-svc">
+        <div class="codeo-svc-icon">🎨</div>
+        <div class="codeo-svc-title">UI / UX &amp; Digital Design</div>
+        <div class="codeo-svc-desc">User experience research, interface design, and digital branding services that build intuitive, beautiful, and conversion-driven products.</div>
+        <div class="codeo-svc-tag">Design-Led</div>
+      </div>
+      <div class="codeo-svc">
+        <div class="codeo-svc-icon">🤝</div>
+        <div class="codeo-svc-title">IT Consulting &amp; Strategy</div>
+        <div class="codeo-svc-desc">Technology advisory and digital transformation consulting grounded in 30+ years of hands-on industrial and business leadership experience.</div>
+        <div class="codeo-svc-tag">Strategic Advisory</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="content" id="journey" style="background:var(--offwhite);">
+  <div class="sec-header">
+    <div>
+      <div class="sec-label">Career Timeline</div>
+      <h2 class="sec-title">The <em>Journey</em></h2>
+    </div>
+    <div class="sec-count">06</div>
+  </div>
+
+  <div class="timeline-wrap">
+    <div class="tl-years">
+      <div class="tl-year-item active">Early Career</div>
+      <div class="tl-year-item">Stone Industry</div>
+      <div class="tl-year-item">Healthcare Era</div>
+      <div class="tl-year-item">Manufacturing</div>
+      <div class="tl-year-item">C-Max BioSense</div>
+      <div class="tl-year-item">Codeo Soft</div>
+    </div>
+
+    <div class="tl-entries">
+      <div class="tl-entry">
+        <div class="tl-phase">Early Career</div>
+        <div class="tl-heading">Entry Into the Industrial Sector</div>
+        <div class="tl-body">Commenced a career in India's industrial landscape, quickly establishing a reputation for operational acumen, work ethic, and the ability to navigate complex multi-sector environments.</div>
+        <span class="tl-entry-badge bio">Industrial Foundation</span>
+      </div>
+      <div class="tl-entry">
+        <div class="tl-phase">30+ Years · Industrial Operations</div>
+        <div class="tl-heading">Granite &amp; Marble Processing &amp; Exports</div>
+        <div class="tl-body">Built and led a thriving granite and marble processing and export business spanning over 30 years — developing deep expertise in industrial stone processing, quality control, and international trade relations.</div>
+        <span class="tl-entry-badge bio">Stone &amp; Export Leadership</span>
+      </div>
+      <div class="tl-entry">
+        <div class="tl-phase">Animal Healthcare Era</div>
+        <div class="tl-heading">No.1 Animal Health Supplement Brand</div>
+        <div class="tl-body">Identified a high-growth opportunity in animal healthcare and built a supplement brand that rose to the No.1 position in the market — currently active and leading the sector with continued product innovation and distribution excellence.</div>
+        <span class="tl-entry-badge bio">No.1 Market Position</span>
+      </div>
+      <div class="tl-entry">
+        <div class="tl-phase">3PL Manufacturing</div>
+        <div class="tl-heading">Leading Third-Party Manufacturer</div>
+        <div class="tl-body">Established and now operates the No.1 third-party manufacturing facility in animal healthcare, providing contract manufacturing services that set the benchmark for quality and scale across the industry.</div>
+        <span class="tl-entry-badge bio">No.1 3PL Manufacturer</span>
+      </div>
+      <div class="tl-entry">
+        <div class="tl-phase">C-Max BioSense · Flagship Venture</div>
+        <div class="tl-heading">Founder &amp; CEO — C-Max BioSense</div>
+        <div class="tl-body">Founded C-Max BioSense — the culmination of a 30+ year healthcare career — with a mission to revolutionise animal healthcare in India through premium supplementation, advanced manufacturing, and a science-first philosophy.</div>
+        <span class="tl-entry-badge bio">C-Max BioSense · Active</span>
+      </div>
+      <div class="tl-entry">
+        <div class="tl-phase tech">Codeo Soft Solutions · Tech Venture</div>
+        <div class="tl-heading">Founder &amp; CEO — Codeo Soft Solutions</div>
+        <div class="tl-body">Expanded into India's thriving IT sector by founding Codeo Soft Solutions — an IT and software company that applies the same precision, scale-thinking, and leadership principles from decades of industrial success to the digital world. Codeo serves enterprises and businesses seeking cutting-edge software, web, mobile, and IT consulting solutions.</div>
+        <span class="tl-entry-badge tech">Codeo Soft Solutions · Active</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="content contact-section" id="contact">
+  <div class="sec-header">
+    <div>
+      <div class="sec-label">Get In Touch</div>
+      <h2 class="sec-title">Open for <em>Partnerships</em></h2>
+    </div>
+    <div class="sec-count" style="color:rgba(255,255,255,0.05);">→</div>
+  </div>
+
+  <div class="contact-grid reveal">
+    <div class="contact-cell">
+      <div class="contact-cell-label">Healthcare Venture</div>
+      <div class="contact-cell-val">C-Max BioSense</div>
+    </div>
+    <div class="contact-cell">
+      <div class="contact-cell-label">IT Venture</div>
+      <div class="contact-cell-val">Codeo Soft Solutions</div>
+    </div>
+    <div class="contact-cell">
+      <div class="contact-cell-label">Title</div>
+      <div class="contact-cell-val">Founder &amp; CEO (Both)</div>
+    </div>
+    <div class="contact-cell">
+      <div class="contact-cell-label">Primary Sector</div>
+      <div class="contact-cell-val">Animal Healthcare</div>
+    </div>
+    <div class="contact-cell">
+      <div class="contact-cell-label tech">Technology Sector</div>
+      <div class="contact-cell-val">IT &amp; Software</div>
+    </div>
+    <div class="contact-cell">
+      <div class="contact-cell-label">Experience</div>
+      <div class="contact-cell-val">30+ Years Industrial</div>
+    </div>
+    <div class="contact-cell">
+      <div class="contact-cell-label">Manufacturing</div>
+      <div class="contact-cell-val">3PL Animal Healthcare</div>
+    </div>
+    <div class="contact-cell">
+      <div class="contact-cell-label">Stone Exports</div>
+      <div class="contact-cell-val">Granite &amp; Marble</div>
+    </div>
+    <div class="contact-cell">
+      <div class="contact-cell-label tech">Codeo Services</div>
+      <div class="contact-cell-val">Software · Web · Mobile</div>
+    </div>
+  </div>
+
+  <div class="contact-cta reveal">
+    <a href="mailto:info@cmaxbiosense.com" class="btn-solid-accent">C-Max Enquiry</a>
+    <a href="mailto:info@codeosoftsolutions.com" class="btn-ghost-white">Codeo Enquiry</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <span class="footer-bio">C-Max BioSense</span>
+    <span class="footer-sep">|</span>
+    <span class="footer-tech">Codeo Soft Solutions</span>
+  </div>
+  <div class="footer-right">© 2025 · All Rights Reserved · Founder &amp; CEO Portfolio</div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((e,i) => {
+      if(e.isIntersecting) setTimeout(()=>e.target.classList.add('visible'), i*100);
+    });
+  },{threshold:0.1});
+  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+  // Timeline
+  const tlObs = new IntersectionObserver(entries => {
+    entries.forEach((e,i)=>{
+      if(e.isIntersecting) setTimeout(()=>e.target.classList.add('visible'),i*160);
+    });
+  },{threshold:0.1});
+  document.querySelectorAll('.tl-entry,.tl-year-item').forEach(el=>tlObs.observe(el));
+</script>
+</body>
+</html>
